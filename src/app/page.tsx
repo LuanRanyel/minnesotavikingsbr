@@ -1,6 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import NextGameCard from "@/components/NextGameCard";
+import { getCurrentSchedule } from "@/data/schedules";
+
+export const revalidate = 3600;
+
 const features = [
   {
     icon: "🎙️",
@@ -58,6 +63,9 @@ const jsonLd = {
 };
 
 export default function Home() {
+  const schedule = getCurrentSchedule();
+  const referenceTime = Date.now();
+
   return (
     <>
       <script
@@ -65,7 +73,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       {/* ── HERO ── */}
-      <section className="relative min-h-screen flex items-center overflow-hidden">
+      <section className="relative flex items-center overflow-hidden md:min-h-screen">
         {/* Background layers */}
         <div className="absolute inset-0 bg-[#0a0a0f]" />
         <div className="absolute inset-0 bg-gradient-to-br from-vikings-purple-dark/80 via-[#0a0a0f] to-[#0a0a0f]" />
@@ -84,7 +92,7 @@ export default function Home() {
           }}
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-16 w-full">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-10 pt-28 sm:px-6 sm:pb-12 sm:pt-28 md:py-16 lg:px-8">
           <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
             {/* Text */}
             <div className="flex-1 text-center lg:text-left">
@@ -163,6 +171,7 @@ export default function Home() {
                   src="/logo.jpg"
                   alt="Minnesota Vikings BR"
                   fill
+                  sizes="(min-width: 1024px) 320px, 256px"
                   className="object-cover rounded-full ring-4 ring-vikings-gold/20 drop-shadow-2xl"
                   priority
                 />
@@ -174,6 +183,11 @@ export default function Home() {
         {/* Bottom fade */}
         <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#0a0a0f] to-transparent" />
       </section>
+
+      <NextGameCard
+        schedule={schedule}
+        referenceTime={referenceTime}
+      />
 
       {/* ── FEATURES ── */}
       <section className="relative bg-[#0a0a0f] py-20">
